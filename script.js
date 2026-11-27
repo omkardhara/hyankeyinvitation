@@ -1,194 +1,390 @@
 /* ==========================================================================
-   ROYAL WEDDING INVITATION — JAVASCRIPT
-   Features:
-   - Interactive Wax Seal & 3D Envelope Opening
-   - Confetti Celebration Cannon
-   - Background Wedding Music Toggle
-   - Live Countdown to Wedding Date
-   - Direct WhatsApp RSVP Pre-filled Generator
-   - Add to Calendar (.ics / Google Calendar)
+   ROYAL INDIAN WEDDING INVITATION — SCRIPT
+   - Falling Rose Petal Physics System
+   - 3D Velvet Hardcover Book Opening Physics
+   - Pullable Silk Tassel Scroll Unroll
+   - 3D Touch-Swipe Festivities Coverflow
+   - Live Wedding Muhurat Countdown
+   - Direct WhatsApp RSVP & Add to Calendar (.ics)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Elements
-  const waxSeal = document.getElementById('waxSeal');
-  const envelope = document.getElementById('envelope');
-  const envelopeOverlay = document.getElementById('envelopeOverlay');
-  const inviteContent = document.getElementById('inviteContent');
-  
-  const audioControl = document.getElementById('audioControl');
-  const musicDisc = document.getElementById('musicDisc');
-  const musicLabel = document.getElementById('musicLabel');
-  const bgMusic = document.getElementById('bgMusic');
-  
-  const rsvpForm = document.getElementById('rsvpForm');
-  const calendarBtn = document.getElementById('calendarBtn');
+  // -------------------------------------------------------------------------
+  // 1. Falling Rose Petals Canvas Simulation
+  // -------------------------------------------------------------------------
+  const petalCanvas = document.getElementById('petalCanvas');
+  const ctx = petalCanvas ? petalCanvas.getContext('2d') : null;
 
-  let isPlaying = false;
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  if (petalCanvas) {
+    petalCanvas.width = width;
+    petalCanvas.height = height;
+  }
 
-  // -------------------------------------------------------------
-  // 1. Envelope Unboxing / Tap to Open
-  // -------------------------------------------------------------
-  function openInvitation() {
-    envelope.classList.add('opened-envelope');
+  window.addEventListener('resize', () => {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    if (petalCanvas) {
+      petalCanvas.width = width;
+      petalCanvas.height = height;
+    }
+  });
 
-    // Fire Golden Confetti
-    if (typeof confetti === 'function') {
-      // First burst
-      confetti({
-        particleCount: 60,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#f5d77f', '#d4af37', '#aa820a', '#ffffff']
-      });
+  const petals = [];
+  const petalColors = ['#d13b53', '#b8253f', '#e65c72', '#ffd1dc', '#ecc973'];
 
-      // Side cannons
-      setTimeout(() => {
-        confetti({
-          particleCount: 40,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#f5d77f', '#d4af37', '#255951']
-        });
-        confetti({
-          particleCount: 40,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#f5d77f', '#d4af37', '#255951']
-        });
-      }, 300);
+  class Petal {
+    constructor() {
+      this.reset(true);
     }
 
-    // Try starting music on user gesture
-    playMusic();
+    reset(initial = false) {
+      this.x = Math.random() * width;
+      this.y = initial ? Math.random() * height : -20;
+      this.size = Math.random() * 8 + 6;
+      this.speedY = Math.random() * 1.2 + 0.8;
+      this.speedX = Math.random() * 0.8 - 0.4;
+      this.rotation = Math.random() * 360;
+      this.rotationSpeed = Math.random() * 2 - 1;
+      this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+      this.opacity = Math.random() * 0.5 + 0.3;
+    }
 
-    // Fade out envelope and show main invite
-    setTimeout(() => {
-      envelopeOverlay.classList.add('opened');
-      inviteContent.classList.add('visible');
-    }, 700);
+    update() {
+      this.y += this.speedY;
+      this.x += Math.sin(this.y * 0.01) * 0.8 + this.speedX;
+      this.rotation += this.rotationSpeed;
+
+      if (this.y > height + 20) {
+        this.reset();
+      }
+    }
+
+    draw() {
+      if (!ctx) return;
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate((this.rotation * Math.PI) / 180);
+      ctx.globalAlpha = this.opacity;
+      ctx.fillStyle = this.color;
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(this.size / 2, -this.size / 2, this.size, 0);
+      ctx.quadraticCurveTo(this.size / 2, this.size, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
-  if (waxSeal) {
-    waxSeal.addEventListener('click', openInvitation);
-  }
-  if (envelope) {
-    envelope.addEventListener('click', openInvitation);
+  // Create initial petals
+  for (let i = 0; i < 28; i++) {
+    petals.push(new Petal());
   }
 
-  // -------------------------------------------------------------
-  // 2. Audio / Background Music Toggle
-  // -------------------------------------------------------------
-  function playMusic() {
+  function animatePetals() {
+    if (ctx) {
+      ctx.clearRect(0, 0, width, height);
+      petals.forEach(p => {
+        p.update();
+        p.draw();
+      });
+    }
+    requestAnimationFrame(animatePetals);
+  }
+  animatePetals();
+
+
+  // -------------------------------------------------------------------------
+  // 2. Audio Background Music Controller
+  // -------------------------------------------------------------------------
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  let isPlaying = false;
+
+  function startMusic() {
     if (!bgMusic) return;
     bgMusic.volume = 0.5;
     bgMusic.play().then(() => {
       isPlaying = true;
-      musicDisc.classList.add('playing');
-      musicLabel.textContent = 'Music: On';
-    }).catch(err => {
-      console.log('Audio autoplay prevented:', err);
+      if (musicToggle) musicToggle.classList.add('playing');
+    }).catch(e => {
+      console.log('Autoplay deferred for gesture');
     });
   }
 
-  function pauseMusic() {
+  function toggleMusic() {
     if (!bgMusic) return;
-    bgMusic.pause();
-    isPlaying = false;
-    musicDisc.classList.remove('playing');
-    musicLabel.textContent = 'Music: Off';
+    if (isPlaying) {
+      bgMusic.pause();
+      isPlaying = false;
+      if (musicToggle) musicToggle.classList.remove('playing');
+    } else {
+      startMusic();
+    }
   }
 
-  if (audioControl) {
-    audioControl.addEventListener('click', () => {
-      if (isPlaying) {
-        pauseMusic();
-      } else {
-        playMusic();
-      }
-    });
+  if (musicToggle) {
+    musicToggle.addEventListener('click', toggleMusic);
   }
 
-  // -------------------------------------------------------------
-  // 3. Live Countdown Timer (Target: Dec 12, 2026, 17:00 IST)
-  // -------------------------------------------------------------
-  const weddingDate = new Date('2026-12-12T17:00:00+05:30').getTime();
+
+  // -------------------------------------------------------------------------
+  // 3. Stage 1: 3D Velvet Book Opening Transition
+  // -------------------------------------------------------------------------
+  const royalBook = document.getElementById('royalBook');
+  const claspSeal = document.getElementById('claspSeal');
+  const bookStage = document.getElementById('bookStage');
+  const mainInviteFlow = document.getElementById('mainInviteFlow');
+  let bookOpened = false;
+
+  function openRoyalBook() {
+    if (bookOpened) return;
+    bookOpened = true;
+
+    // Trigger 3D Book open
+    royalBook.classList.add('is-open');
+
+    // Confetti celebration
+    if (typeof confetti === 'function') {
+      confetti({
+        particleCount: 50,
+        spread: 60,
+        origin: { y: 0.6 },
+        colors: ['#ECC973', '#D4AF37', '#936F19', '#FAF6F0']
+      });
+    }
+
+    // Play wedding instrumental music
+    startMusic();
+
+    // Smooth camera fade to inside parchment
+    setTimeout(() => {
+      bookStage.classList.add('dismissed');
+      mainInviteFlow.classList.add('flow-visible');
+    }, 900);
+  }
+
+  if (royalBook) royalBook.addEventListener('click', openRoyalBook);
+  if (claspSeal) claspSeal.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openRoyalBook();
+  });
+
+
+  // -------------------------------------------------------------------------
+  // 4. Stage 2: Pullable Tassel & Silk Scroll Unroll
+  // -------------------------------------------------------------------------
+  const scrollParchment = document.getElementById('scrollParchment');
+  const tasselClasp = document.getElementById('tasselClasp');
+  const rodBottom = document.getElementById('rodBottom');
+  const tasselHint = document.getElementById('tasselHint');
+  let scrollUnrolled = false;
+
+  function unrollScroll() {
+    if (scrollUnrolled) return;
+    scrollUnrolled = true;
+    scrollParchment.classList.add('is-unrolled');
+    
+    if (tasselHint) {
+      tasselHint.textContent = '✨ Muhurat Unveiled ✨';
+      tasselHint.style.color = '#aa820a';
+    }
+
+    if (typeof confetti === 'function') {
+      confetti({
+        particleCount: 35,
+        spread: 50,
+        origin: { y: 0.55 },
+        colors: ['#f5d77f', '#d4af37', '#aa820a']
+      });
+    }
+  }
+
+  if (tasselClasp) tasselClasp.addEventListener('click', unrollScroll);
+  if (rodBottom) rodBottom.addEventListener('click', unrollScroll);
+
+
+  // -------------------------------------------------------------------------
+  // 5. Live Countdown to Wedding Date (Dec 12, 2026, 07:15 PM IST)
+  // -------------------------------------------------------------------------
+  const weddingTime = new Date('2026-12-12T19:15:00+05:30').getTime();
 
   function updateCountdown() {
     const now = new Date().getTime();
-    const distance = weddingDate - now;
+    const diff = weddingTime - now;
 
-    if (distance < 0) {
-      document.getElementById('days').textContent = '00';
-      document.getElementById('hours').textContent = '00';
-      document.getElementById('mins').textContent = '00';
-      document.getElementById('secs').textContent = '00';
+    if (diff <= 0) {
+      document.getElementById('cdDays').textContent = '00';
+      document.getElementById('cdHours').textContent = '00';
+      document.getElementById('cdMins').textContent = '00';
+      document.getElementById('cdSecs').textContent = '00';
       return;
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
-    document.getElementById('days').textContent = String(days).padStart(2, '0');
-    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('mins').textContent = String(minutes).padStart(2, '0');
-    document.getElementById('secs').textContent = String(seconds).padStart(2, '0');
+    document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
   }
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // -------------------------------------------------------------
-  // 4. RSVP via WhatsApp
-  // -------------------------------------------------------------
-  if (rsvpForm) {
-    rsvpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      const guestName = document.getElementById('guestName').value.trim();
-      const attendance = document.querySelector('input[name="attendance"]:checked').value;
-      const guestCount = document.getElementById('guestCount').value;
-      const wishes = document.getElementById('wishes').value.trim();
 
-      // Format clean message
-      let message = `💍 *Wedding RSVP for Aarav & Ananya* 💍\n\n`;
-      message += `👤 *Name:* ${guestName}\n`;
-      message += `💌 *Response:* ${attendance}\n`;
-      if (attendance.includes('Accepts')) {
-        message += `👥 *Number of Guests:* ${guestCount}\n`;
-      }
-      if (wishes) {
-        message += `✨ *Message:* "${wishes}"\n`;
-      }
-      message += `\n_Sent via Interactive Wedding Invitation_`;
+  // -------------------------------------------------------------------------
+  // 6. 3D Festivities Coverflow Carousel (Touch-Swipe + Buttons)
+  // -------------------------------------------------------------------------
+  const cards = Array.from(document.querySelectorAll('.festivity-card'));
+  const dotsContainer = document.getElementById('dotsContainer');
+  const prevBtn = document.getElementById('prevCard');
+  const nextBtn = document.getElementById('nextCard');
+  let currentIndex = 0;
 
-      // Open WhatsApp (use couple's phone number or generic share)
-      // Replace with desired host contact number:
-      const hostPhone = "919876543210"; 
-      const whatsappUrl = `https://wa.me/${hostPhone}?text=${encodeURIComponent(message)}`;
-      
-      window.open(whatsappUrl, '_blank');
+  function updateCarousel(index) {
+    currentIndex = (index + cards.length) % cards.length;
+
+    cards.forEach((card, i) => {
+      card.className = 'festivity-card ' + card.dataset.theme || '';
+      // check relative position
+      const diff = (i - currentIndex + cards.length) % cards.length;
+
+      if (diff === 0) {
+        card.classList.add('active');
+      } else if (diff === 1) {
+        card.classList.add('next');
+      } else if (diff === cards.length - 1) {
+        card.classList.add('prev');
+      } else if (diff > 1 && diff <= cards.length / 2) {
+        card.classList.add('hidden-right');
+      } else {
+        card.classList.add('hidden-left');
+      }
     });
+
+    // Update dots
+    if (dotsContainer) {
+      const dots = Array.from(dotsContainer.children);
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    }
   }
 
-  // -------------------------------------------------------------
-  // 5. Add to Calendar
-  // -------------------------------------------------------------
-  if (calendarBtn) {
-    calendarBtn.addEventListener('click', () => {
-      // Google Calendar Event Link
+  // Next / Prev button triggers
+  if (prevBtn) prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
+
+  // Direct card click
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (idx !== currentIndex) {
+        updateCarousel(idx);
+      }
+    });
+  });
+
+  // Touch Swipe Gesture for mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+  const cardsTrack = document.getElementById('cardsTrack');
+
+  if (cardsTrack) {
+    cardsTrack.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    cardsTrack.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+  }
+
+  function handleSwipe() {
+    const swipeDistance = touchEndX - touchStartX;
+    if (Math.abs(swipeDistance) > 40) {
+      if (swipeDistance < 0) {
+        updateCarousel(currentIndex + 1); // Swipe left = next
+      } else {
+        updateCarousel(currentIndex - 1); // Swipe right = prev
+      }
+    }
+  }
+
+  updateCarousel(0);
+
+
+  // -------------------------------------------------------------------------
+  // 7. Add to Calendar (.ics download & Google Calendar link)
+  // -------------------------------------------------------------------------
+  const addCalBtn = document.getElementById('addCalBtn');
+  if (addCalBtn) {
+    addCalBtn.addEventListener('click', () => {
       const title = encodeURIComponent("Aarav & Ananya's Royal Wedding Celebrations");
-      const details = encodeURIComponent("Celebrations at The Leela Palace Udaipur. We look forward to celebrating with you!");
+      const details = encodeURIComponent("Royal wedding celebrations at The Leela Palace Udaipur. We can't wait to celebrate together!");
       const location = encodeURIComponent("The Leela Palace Udaipur, Rajasthan, India");
       const dates = "20261211T093000Z/20261213T043000Z";
 
       const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
       window.open(googleCalUrl, '_blank');
+    });
+  }
+
+
+  // -------------------------------------------------------------------------
+  // 8. Copy Venue Address to Clipboard
+  // -------------------------------------------------------------------------
+  const copyAddressBtn = document.getElementById('copyAddressBtn');
+  const copyBtnText = document.getElementById('copyBtnText');
+  const venueAddressText = document.getElementById('venueAddressText');
+
+  if (copyAddressBtn && venueAddressText) {
+    copyAddressBtn.addEventListener('click', () => {
+      const address = venueAddressText.textContent.trim();
+      navigator.clipboard.writeText(address).then(() => {
+        copyBtnText.textContent = 'Address Copied! ✓';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy Address';
+        }, 2200);
+      });
+    });
+  }
+
+
+  // -------------------------------------------------------------------------
+  // 9. RSVP via WhatsApp with Pre-formatted Royal Message
+  // -------------------------------------------------------------------------
+  const rsvpForm = document.getElementById('rsvpForm');
+  if (rsvpForm) {
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('rsvpName').value.trim();
+      const attendance = document.querySelector('input[name="attendRadio"]:checked').value;
+      const guests = document.getElementById('rsvpGuests').value;
+      const message = document.getElementById('rsvpMessage').value.trim();
+
+      let text = `✨ *Wedding RSVP: Aarav & Ananya* ✨\n\n`;
+      text += `👤 *Guest Name:* ${name}\n`;
+      text += `💌 *Response:* ${attendance}\n`;
+      if (attendance.includes('Accepts')) {
+        text += `👥 *Number of Attendees:* ${guests}\n`;
+      }
+      if (message) {
+        text += `\n💬 *Blessings & Wishes:* "${message}"\n`;
+      }
+      text += `\n_Sent from Aarav & Ananya's Interactive Wedding Invitation_`;
+
+      const couplePhone = "919876543210"; // Replace with couple's phone number
+      const waUrl = `https://wa.me/${couplePhone}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
     });
   }
 
