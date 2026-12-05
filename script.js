@@ -161,18 +161,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Play wedding instrumental music
     startMusic();
 
-    // Hold on Page 2 (~1.3s after cover finishes opening), then turn Page 2 in 3D
+    // Hold on Frame 1, then start turning the page in 3D
     setTimeout(() => {
       royalBook.classList.add('is-turning');
     }, 2500);
 
-    // Once Page 2 turns onto the exact welcome arch page, slowly zoom to match full-screen frame
+    // Mid-turn (before the next book page is visible), fade smoothly to the main invite
     setTimeout(() => {
-      const targetScale = Math.min(window.innerWidth, 480) / 310;
-      bookStage.style.setProperty('--zoom-target', targetScale.toFixed(3));
-      bookStage.classList.add('zoom-into-invite', 'dismissed');
+      bookStage.classList.add('dismissed');
       mainInviteFlow.classList.add('flow-visible');
-    }, 3450);
+    }, 2900);
   }
 
   if (royalBook) royalBook.addEventListener('click', openRoyalBook);

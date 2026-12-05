@@ -130,7 +130,7 @@ html, body {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at center, #4b0e1b 0%, #1e040a 100%);
-  transition: opacity 0.85s ease 0.8s, visibility 0.85s ease 0.8s;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
   overflow: hidden;
 }
 
@@ -199,12 +199,6 @@ html, body {
   perspective: 1600px;
   position: relative;
   z-index: 820;
-  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-origin: center center;
-}
-
-.book-stage.zoom-into-invite .book-perspective-wrapper {
-  transform: scale(var(--zoom-target, 1.55));
 }
 
 .royal-book {
@@ -435,29 +429,15 @@ html, body {
   box-shadow: inset 12px 0 24px rgba(0, 0, 0, 0.14);
 }
 
-/* Book Page 3 (Underneath Page 2 — exact mirror of Main Welcome Arch for slow zoom) */
+/* Clean Parchment Backing underneath Page 2 during mid-turn fade */
 .book-third-page {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
-    linear-gradient(180deg, #fdfaf4 0%, #f7eee1 100%);
+  background: linear-gradient(180deg, #fdfaf4 0%, #f7eee1 100%);
   border-radius: 6px 14px 14px 6px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border: 1px solid #d4af37;
-  overflow: hidden;
   z-index: 2;
-}
-
-.third-page-scaled-mirror {
-  width: 448px;
-  flex-shrink: 0;
-  transform: scale(0.64);
-  transform-origin: center center;
-  pointer-events: none;
 }
 
 .ganesh-mini-gold {
@@ -534,7 +514,7 @@ html, body {
   min-height: 100vh;
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
   opacity: 0;
-  transition: opacity 0.85s ease 0.7s;
+  transition: opacity 0.85s ease 0.15s;
 }
 
 .invitation-scroll-flow.flow-visible {
