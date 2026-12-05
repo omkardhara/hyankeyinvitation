@@ -208,9 +208,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // -------------------------------------------------------------------------
-  // 5. Live Countdown to Wedding Date (Dec 12, 2026, 07:15 PM IST)
+  // 5. Live Countdown to Wedding Date (Feb 27, 2027, 06:00 PM IST)
   // -------------------------------------------------------------------------
-  const weddingTime = new Date('2026-12-12T19:15:00+05:30').getTime();
+  const weddingTime = new Date('2027-02-27T18:00:00+05:30').getTime();
 
   function updateCountdown() {
     const now = new Date().getTime();
@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentIndex = (index + cards.length) % cards.length;
 
     cards.forEach((card, i) => {
-      card.className = 'festivity-card ' + card.dataset.theme || '';
+      card.classList.remove('active', 'prev', 'next', 'hidden-left', 'hidden-right');
       // check relative position
       const diff = (i - currentIndex + cards.length) % cards.length;
 
@@ -322,15 +322,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // -------------------------------------------------------------------------
-  // 7. Add to Calendar (.ics download & Google Calendar link)
+  // 7. Add to Calendar (Google Calendar link)
   // -------------------------------------------------------------------------
   const addCalBtn = document.getElementById('addCalBtn');
   if (addCalBtn) {
     addCalBtn.addEventListener('click', () => {
-      const title = encodeURIComponent("Aarav & Ananya's Royal Wedding Celebrations");
-      const details = encodeURIComponent("Royal wedding celebrations at The Leela Palace Udaipur. We can't wait to celebrate together!");
-      const location = encodeURIComponent("The Leela Palace Udaipur, Rajasthan, India");
-      const dates = "20261211T093000Z/20261213T043000Z";
+      const title = encodeURIComponent("Ankur & Deeksha's Wedding Celebrations");
+      const details = encodeURIComponent("Wedding celebrations of Ankur Hyankey & Deeksha Budiyal in Haldwani, Uttarakhand. Rung Vivaah & Reception at Vintage Greens on Feb 27, 2027.");
+      const location = encodeURIComponent("Vintage Greens, Rampur Road, Nr Nexa Showroom, Phool Chaur, Haldwani, Uttarakhand");
+      const dates = "20270226T053000Z/20270228T123000Z";
 
       const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
       window.open(googleCalUrl, '_blank');
@@ -341,21 +341,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   // 8. Copy Venue Address to Clipboard
   // -------------------------------------------------------------------------
-  const copyAddressBtn = document.getElementById('copyAddressBtn');
-  const copyBtnText = document.getElementById('copyBtnText');
-  const venueAddressText = document.getElementById('venueAddressText');
+  const copyAddrButtons = document.querySelectorAll('.copy-addr-btn');
+  copyAddrButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetEl = document.getElementById(btn.dataset.target);
+      const labelEl = btn.querySelector('span');
+      if (!targetEl || !labelEl) return;
 
-  if (copyAddressBtn && venueAddressText) {
-    copyAddressBtn.addEventListener('click', () => {
-      const address = venueAddressText.textContent.trim();
+      const address = targetEl.textContent.trim();
       navigator.clipboard.writeText(address).then(() => {
-        copyBtnText.textContent = 'Address Copied! ✓';
+        labelEl.textContent = 'Address Copied! ✓';
         setTimeout(() => {
-          copyBtnText.textContent = 'Copy Address';
+          labelEl.textContent = 'Copy Address';
         }, 2200);
       });
     });
-  }
+  });
 
 
   // -------------------------------------------------------------------------
@@ -371,7 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const guests = document.getElementById('rsvpGuests').value;
       const message = document.getElementById('rsvpMessage').value.trim();
 
-      let text = `✨ *Wedding RSVP: Aarav & Ananya* ✨\n\n`;
+      let text = `✨ *Wedding RSVP: Ankur & Deeksha* ✨\n\n`;
       text += `👤 *Guest Name:* ${name}\n`;
       text += `💌 *Response:* ${attendance}\n`;
       if (attendance.includes('Accepts')) {
@@ -380,9 +381,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (message) {
         text += `\n💬 *Blessings & Wishes:* "${message}"\n`;
       }
-      text += `\n_Sent from Aarav & Ananya's Interactive Wedding Invitation_`;
+      text += `\n_Sent from Ankur & Deeksha's Wedding Invitation_`;
 
-      const couplePhone = "919876543210"; // Replace with couple's phone number
+      const couplePhone = "918169797194";
       const waUrl = `https://wa.me/${couplePhone}?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank');
     });
