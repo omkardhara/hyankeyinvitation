@@ -387,8 +387,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const addCalBtn = document.getElementById('addCalBtn');
   if (addCalBtn) {
     addCalBtn.addEventListener('click', () => {
-      const title = encodeURIComponent("Ankur & Deeksha's Wedding Celebrations");
-      const details = encodeURIComponent("Wedding celebrations of Ankur Hyankey & Deeksha Budiyal in Haldwani, Uttarakhand. Rung Vivaah & Reception at Vintage Greens on Feb 27, 2027.");
+      const title = encodeURIComponent("Deeksha & Ankur's Wedding Celebrations");
+      const details = encodeURIComponent("Wedding celebrations of Deeksha Budiyal & Ankur Hyankey in Haldwani, Uttarakhand. Rung Vivaah & Reception at Vintage Greens on Feb 27, 2027.");
       const location = encodeURIComponent("Vintage Greens, Rampur Road, Nr Nexa Showroom, Phool Chaur, Haldwani, Uttarakhand");
       const dates = "20270226T053000Z/20270228T123000Z";
 
@@ -432,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const guests = document.getElementById('rsvpGuests').value;
       const message = document.getElementById('rsvpMessage').value.trim();
 
-      let text = `✨ *Wedding RSVP: Ankur & Deeksha* ✨\n\n`;
+      let text = `✨ *Wedding RSVP: Deeksha & Ankur* ✨\n\n`;
       text += `👤 *Guest Name:* ${name}\n`;
       text += `💌 *Response:* ${attendance}\n`;
       if (attendance.includes('Accepts')) {
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (message) {
         text += `\n💬 *Blessings & Wishes:* "${message}"\n`;
       }
-      text += `\n_Sent from Ankur & Deeksha's Wedding Invitation_`;
+      text += `\n_Sent from Deeksha & Ankur's Wedding Invitation_`;
 
       const couplePhone = "918169797194";
       const waUrl = `https://wa.me/${couplePhone}?text=${encodeURIComponent(text)}`;
