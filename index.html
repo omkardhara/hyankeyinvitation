@@ -8,7 +8,9 @@
   <meta property="og:title" content="Ankur &amp; Deeksha are getting married! 💍">
   <meta property="og:description" content="Feb 26–28, 2027 · Haldwani, Uttarakhand. Tap to open the wedding invitation.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:image" content="https://omkardhara.github.io/hyankeyinvitation/images/01-sunset-embrace.jpg">
+  <meta property="og:image:width" content="750">
+  <meta property="og:image:height" content="1000">
 
   <!-- Google Fonts: Playfair Display, Cormorant Garamond, Montserrat, Cinzel Decorative -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -439,21 +441,98 @@
       </div>
     </section>
 
-    <!-- PAGE 4: OUR STORY / PHOTO GALLERY (JHAROKHA ARCH FRAMES) -->
-    <section class="flow-page gallery-screen">
+    <!-- PAGE 4: OUR STORY / PHOTO GALLERY (SWIPEABLE JHAROKHA CAROUSEL) -->
+    <section class="flow-page gallery-screen" id="storyGallerySection">
       <div class="screen-ornament-header">
         <span class="ornament-tag">Our Journey</span>
         <h2 class="ornament-heading">Moments of Love</h2>
+        <p class="ornament-sub">Swipe through our favorite memories together</p>
       </div>
 
-      <div class="jharokha-gallery-grid">
-        <div class="jharokha-arch-photo">
-          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80" alt="Ankur & Deeksha" loading="lazy">
-          <span class="photo-caption">Where our story began</span>
+      <div class="story-carousel-wrapper">
+        <div class="story-jharokha-viewport" id="storyViewport">
+          <div class="story-slides-track" id="storyTrack">
+
+            <figure class="story-slide active">
+              <img src="images/01-sunset-embrace.jpg" alt="Ankur and Deeksha embracing at sunset on the beach" style="object-position: center 35%;" loading="eager">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Golden hour promises</span>
+                <span class="story-counter">1 / 8</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide">
+              <img src="images/02-sunset-dance.jpg" alt="Ankur and Deeksha dancing at sunset by the sea" style="object-position: center 35%;" loading="lazy">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Dancing into the sunset</span>
+                <span class="story-counter">2 / 8</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide">
+              <img src="images/03-cheers-evening.jpg" alt="Ankur and Deeksha dressed up raising a toast" style="object-position: center 50%;" loading="lazy">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Cheers to forever</span>
+                <span class="story-counter">3 / 8</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide">
+              <img src="images/04-concert-night.jpg" alt="Ankur and Deeksha smiling at a live stadium concert" style="object-position: center 45%;" loading="lazy">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Singing our hearts out</span>
+                <span class="story-counter">4 / 8</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide">
+              <img src="images/05-beach-breeze.jpg" alt="Ankur and Deeksha on a breezy beach walk" style="object-position: 66% center;" loading="lazy">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Ocean breeze &amp; smiles</span>
+                <span class="story-counter">5 / 8</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide">
+              <img src="images/06-riverside-pebbles.jpg" alt="Ankur and Deeksha selfie by the riverside pebbles" style="object-position: center 22%;" loading="lazy">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Riverside mornings</span>
+                <span class="story-counter">6 / 8</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide">
+              <img src="images/07-snow-adventure.jpg" alt="Ankur and Deeksha lying playfully in the snow" style="object-position: center 45%;" loading="lazy">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Snowy adventures</span>
+                <span class="story-counter">7 / 8</span>
+              </figcaption>
+            </figure>
+
+            <figure class="story-slide">
+              <img src="images/08-beach-leap.jpg" alt="Ankur and Deeksha jumping together on the beach at sunset" style="object-position: 45% 25%;" loading="lazy">
+              <figcaption class="story-caption-bar">
+                <span class="story-caption-text">Leaping into forever</span>
+                <span class="story-counter">8 / 8</span>
+              </figcaption>
+            </figure>
+
+          </div>
         </div>
-        <div class="jharokha-arch-photo">
-          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" alt="Ankur & Deeksha promise" loading="lazy">
-          <span class="photo-caption">A lifetime promise</span>
+
+        <div class="carousel-nav-controls story-nav-controls">
+          <button class="carousel-nav-btn" id="storyPrev" aria-label="Previous photo">‹</button>
+          <div class="carousel-dots-indicator" id="storyDots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+            <span class="dot" data-slide="4"></span>
+            <span class="dot" data-slide="5"></span>
+            <span class="dot" data-slide="6"></span>
+            <span class="dot" data-slide="7"></span>
+          </div>
+          <button class="carousel-nav-btn" id="storyNext" aria-label="Next photo">›</button>
         </div>
       </div>
     </section>

@@ -291,34 +291,64 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Touch Swipe Gesture for mobile
-  let touchStartX = 0;
-  let touchEndX = 0;
-  const cardsTrack = document.getElementById('cardsTrack');
-
-  if (cardsTrack) {
-    cardsTrack.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
+  // Reusable touch-swipe helper
+  function attachSwipeHandler(el, onPrev, onNext) {
+    if (!el) return;
+    let startX = 0;
+    el.addEventListener('touchstart', (e) => {
+      startX = e.changedTouches[0].screenX;
     }, { passive: true });
-
-    cardsTrack.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, { passive: true });
-  }
-
-  function handleSwipe() {
-    const swipeDistance = touchEndX - touchStartX;
-    if (Math.abs(swipeDistance) > 40) {
-      if (swipeDistance < 0) {
-        updateCarousel(currentIndex + 1); // Swipe left = next
-      } else {
-        updateCarousel(currentIndex - 1); // Swipe right = prev
+    el.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - startX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) onNext();
+        else onPrev();
       }
-    }
+    }, { passive: true });
   }
+
+  attachSwipeHandler(
+    document.getElementById('cardsTrack'),
+    () => updateCarousel(currentIndex - 1),
+    () => updateCarousel(currentIndex + 1)
+  );
 
   updateCarousel(0);
+
+
+  // -------------------------------------------------------------------------
+  // 6b. Our Story Photo Carousel (8 Photos, Touch-Swipe + Dots)
+  // -------------------------------------------------------------------------
+  const storyTrack = document.getElementById('storyTrack');
+  const storyViewport = document.getElementById('storyViewport');
+  const storyDotsWrap = document.getElementById('storyDots');
+  const storyPrev = document.getElementById('storyPrev');
+  const storyNext = document.getElementById('storyNext');
+
+  if (storyTrack && storyTrack.children.length > 0) {
+    const totalSlides = storyTrack.children.length;
+    const storyDots = storyDotsWrap ? Array.from(storyDotsWrap.children) : [];
+    let storyIndex = 0;
+
+    function goToStorySlide(idx) {
+      storyIndex = (idx + totalSlides) % totalSlides;
+      storyTrack.style.transform = `translateX(-${storyIndex * 100}%)`;
+      storyDots.forEach((dot, i) => dot.classList.toggle('active', i === storyIndex));
+    }
+
+    if (storyPrev) storyPrev.addEventListener('click', () => goToStorySlide(storyIndex - 1));
+    if (storyNext) storyNext.addEventListener('click', () => goToStorySlide(storyIndex + 1));
+
+    storyDots.forEach((dot, i) => {
+      dot.addEventListener('click', () => goToStorySlide(i));
+    });
+
+    attachSwipeHandler(
+      storyViewport,
+      () => goToStorySlide(storyIndex - 1),
+      () => goToStorySlide(storyIndex + 1)
+    );
+  }
 
 
   // -------------------------------------------------------------------------
