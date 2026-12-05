@@ -102,28 +102,37 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   const bgMusic = document.getElementById('bgMusic');
   const musicToggle = document.getElementById('musicToggle');
-  let isPlaying = false;
+  const musicLabel = document.getElementById('musicLabel');
+
+  function syncMusicUI() {
+    if (!bgMusic) return;
+    const playing = !bgMusic.paused;
+    if (musicToggle) musicToggle.classList.toggle('playing', playing);
+    if (musicLabel) musicLabel.textContent = playing ? 'Music: On' : 'Music: Off';
+  }
 
   function startMusic() {
     if (!bgMusic) return;
     bgMusic.volume = 0.5;
-    bgMusic.play().then(() => {
-      isPlaying = true;
-      if (musicToggle) musicToggle.classList.add('playing');
-    }).catch(e => {
+    bgMusic.play().then(syncMusicUI).catch(() => {
+      syncMusicUI();
       console.log('Autoplay deferred for gesture');
     });
   }
 
   function toggleMusic() {
     if (!bgMusic) return;
-    if (isPlaying) {
+    if (!bgMusic.paused) {
       bgMusic.pause();
-      isPlaying = false;
-      if (musicToggle) musicToggle.classList.remove('playing');
+      syncMusicUI();
     } else {
       startMusic();
     }
+  }
+
+  if (bgMusic) {
+    bgMusic.addEventListener('play', syncMusicUI);
+    bgMusic.addEventListener('pause', syncMusicUI);
   }
 
   if (musicToggle) {

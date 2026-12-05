@@ -42,13 +42,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
   width: 100%;
   min-height: 100%;
   background-color: #2b0811;
   color: var(--color-ink-dark);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   background-image: 
     radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
     radial-gradient(circle at 50% 90%, rgba(110, 31, 47, 0.4) 0%, transparent 70%);
@@ -65,27 +70,34 @@ html, body {
 /* Floating Music Player Pill */
 .music-floating-btn {
   position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 1000;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(59, 10, 20, 0.85);
+  top: max(16px, env(safe-area-inset-top, 16px));
+  right: 16px;
+  z-index: 2000;
+  height: 38px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  background: rgba(59, 10, 20, 0.9);
   border: 1.5px solid var(--color-gold);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--color-gold-light);
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .music-floating-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.04);
   border-color: #fff2cf;
+}
+
+.music-note-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .music-floating-btn.playing .music-note-icon {
@@ -98,19 +110,26 @@ html, body {
 }
 
 .music-floating-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 17px;
+  height: 17px;
+}
+
+.music-label-text {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  white-space: nowrap;
 }
 
 .music-status-dot {
-  position: absolute;
-  bottom: 2px;
-  right: 2px;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #a0a0a0;
-  border: 1.5px solid #2b0811;
+  flex-shrink: 0;
 }
 
 .music-floating-btn.playing .music-status-dot {
