@@ -161,16 +161,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Play wedding instrumental music
     startMusic();
 
-    // Hold on Frame 1, then start turning the page in 3D
+    // Hold on Frame 1, then start turning the page and immediately crossfade to Frame 3
     setTimeout(() => {
       royalBook.classList.add('is-turning');
     }, 2500);
 
-    // Mid-turn (before the next book page is visible), fade smoothly to the main invite
     setTimeout(() => {
       bookStage.classList.add('dismissed');
       mainInviteFlow.classList.add('flow-visible');
-    }, 2900);
+    }, 2560);
   }
 
   if (royalBook) royalBook.addEventListener('click', openRoyalBook);

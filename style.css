@@ -130,7 +130,7 @@ html, body {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at center, #4b0e1b 0%, #1e040a 100%);
-  transition: opacity 0.85s ease, visibility 0.85s ease;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
   overflow: hidden;
 }
 
@@ -514,7 +514,7 @@ html, body {
   min-height: 100vh;
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
   opacity: 0;
-  transition: opacity 0.85s ease 0.15s;
+  transition: opacity 0.65s ease;
 }
 
 .invitation-scroll-flow.flow-visible {
