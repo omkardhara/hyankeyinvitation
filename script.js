@@ -160,11 +160,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Play wedding instrumental music
     startMusic();
 
-    // Smooth camera fade to inside parchment
+    // Smooth camera fade to inside parchment (stays on first page 1.5-2s after cover opens)
     setTimeout(() => {
       bookStage.classList.add('dismissed');
       mainInviteFlow.classList.add('flow-visible');
-    }, 900);
+    }, 2600);
   }
 
   if (royalBook) royalBook.addEventListener('click', openRoyalBook);
