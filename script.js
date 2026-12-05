@@ -144,8 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bookOpened) return;
     bookOpened = true;
 
-    // Trigger 3D Book open
+    // Trigger 3D Book Cover open (reveals Page 2)
     royalBook.classList.add('is-open');
+    bookStage.classList.add('is-opening');
 
     // Confetti celebration
     if (typeof confetti === 'function') {
@@ -160,11 +161,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Play wedding instrumental music
     startMusic();
 
-    // Smooth camera fade to inside parchment (stays on first page 1.5-2s after cover opens)
+    // Hold on Page 2 (~1.3s after cover finishes opening), then turn Page 2 in 3D
     setTimeout(() => {
-      bookStage.classList.add('dismissed');
+      royalBook.classList.add('is-turning');
+    }, 2500);
+
+    // Then slowly zoom into Page 3 (main invitation)
+    setTimeout(() => {
+      bookStage.classList.add('zoom-into-invite', 'dismissed');
       mainInviteFlow.classList.add('flow-visible');
-    }, 2600);
+    }, 3350);
   }
 
   if (royalBook) royalBook.addEventListener('click', openRoyalBook);
@@ -317,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // -------------------------------------------------------------------------
-  // 6b. Our Story Photo Carousel (8 Photos, Touch-Swipe + Dots)
+  // 6b. Our Story Photo Carousel (8 Photos, Slow Autoscroll + Pause on Click)
   // -------------------------------------------------------------------------
   const storyTrack = document.getElementById('storyTrack');
   const storyViewport = document.getElementById('storyViewport');
@@ -329,6 +335,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalSlides = storyTrack.children.length;
     const storyDots = storyDotsWrap ? Array.from(storyDotsWrap.children) : [];
     let storyIndex = 0;
+    let autoScrollTimer = null;
+    let pauseResumeTimer = null;
 
     function goToStorySlide(idx) {
       storyIndex = (idx + totalSlides) % totalSlides;
@@ -336,18 +344,40 @@ document.addEventListener('DOMContentLoaded', () => {
       storyDots.forEach((dot, i) => dot.classList.toggle('active', i === storyIndex));
     }
 
-    if (storyPrev) storyPrev.addEventListener('click', () => goToStorySlide(storyIndex - 1));
-    if (storyNext) storyNext.addEventListener('click', () => goToStorySlide(storyIndex + 1));
+    function startStoryAutoScroll() {
+      clearInterval(autoScrollTimer);
+      autoScrollTimer = setInterval(() => {
+        goToStorySlide(storyIndex + 1);
+      }, 2000);
+    }
+
+    function pauseStoryAutoScroll() {
+      clearInterval(autoScrollTimer);
+      clearTimeout(pauseResumeTimer);
+      pauseResumeTimer = setTimeout(() => {
+        startStoryAutoScroll();
+      }, 5000);
+    }
+
+    function handleManualStoryMove(targetIndex) {
+      goToStorySlide(targetIndex);
+      pauseStoryAutoScroll();
+    }
+
+    if (storyPrev) storyPrev.addEventListener('click', () => handleManualStoryMove(storyIndex - 1));
+    if (storyNext) storyNext.addEventListener('click', () => handleManualStoryMove(storyIndex + 1));
 
     storyDots.forEach((dot, i) => {
-      dot.addEventListener('click', () => goToStorySlide(i));
+      dot.addEventListener('click', () => handleManualStoryMove(i));
     });
 
     attachSwipeHandler(
       storyViewport,
-      () => goToStorySlide(storyIndex - 1),
-      () => goToStorySlide(storyIndex + 1)
+      () => handleManualStoryMove(storyIndex - 1),
+      () => handleManualStoryMove(storyIndex + 1)
     );
+
+    startStoryAutoScroll();
   }
 
 

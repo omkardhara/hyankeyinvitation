@@ -130,13 +130,19 @@ html, body {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at center, #4b0e1b 0%, #1e040a 100%);
-  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s ease;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, visibility 1.15s ease 0.25s;
   overflow: hidden;
 }
 
 .book-stage.dismissed {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+}
+
+.book-stage.is-opening .tap-guide {
+  opacity: 0;
+  transform: translateY(10px);
   pointer-events: none;
 }
 
@@ -193,6 +199,12 @@ html, body {
   perspective: 1600px;
   position: relative;
   z-index: 820;
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+.book-stage.zoom-into-invite .book-perspective-wrapper {
+  transform: scale(2.15) translateZ(80px);
 }
 
 .royal-book {
@@ -204,7 +216,7 @@ html, body {
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
-.royal-book:hover {
+.royal-book:not(.is-open):hover {
   transform: rotateY(-8deg) rotateX(4deg) scale(1.02);
 }
 
@@ -382,13 +394,26 @@ html, body {
   line-height: 1.1;
 }
 
-/* Base Page (First Interior Glimpse) */
+/* Book Page 2 (Turns in 3D after brief hold) */
 .book-base-page {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 6;
+}
+
+.royal-book.is-turning .book-base-page {
+  transform: rotateY(-132deg);
+}
+
+.base-page-front {
   position: absolute;
   inset: 0;
   background: #fdfaf4;
   border-radius: 6px 14px 14px 6px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   padding: 30px 20px;
   display: flex;
   flex-direction: column;
@@ -396,6 +421,78 @@ html, body {
   justify-content: center;
   text-align: center;
   border: 1px solid #d4af37;
+  backface-visibility: hidden;
+}
+
+.base-page-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ede2d0 0%, #f8f2e7 100%);
+  border-radius: 14px 6px 6px 14px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  border: 1px solid #d4af37;
+  box-shadow: inset 12px 0 24px rgba(0, 0, 0, 0.14);
+}
+
+/* Book Page 3 (Underneath Page 2, sets up the slow zoom into Page 3) */
+.book-third-page {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fdfaf4 0%, #f7eee1 100%);
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d4af37;
+  z-index: 2;
+}
+
+.third-page-arch {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 110px 110px 14px 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 14px;
+  box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.12);
+}
+
+.third-page-mantra {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  color: var(--color-gold-deep);
+  margin-bottom: 14px;
+}
+
+.third-page-names {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-velvet);
+  line-height: 1.15;
+}
+
+.third-amp {
+  font-family: var(--font-cursive);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--color-gold-deep);
+}
+
+.third-page-sub {
+  font-family: var(--font-cursive);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+  margin-top: 14px;
 }
 
 .ganesh-mini-gold {
@@ -437,6 +534,7 @@ html, body {
   align-items: center;
   gap: 8px;
   z-index: 820;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 .tap-finger-icon {
@@ -471,11 +569,14 @@ html, body {
   min-height: 100vh;
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
   opacity: 0;
-  transition: opacity 1s ease 0.3s;
+  transform: scale(0.92);
+  transform-origin: center top;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .invitation-scroll-flow.flow-visible {
   opacity: 1;
+  transform: scale(1);
 }
 
 .flow-page {
@@ -1099,7 +1200,7 @@ html, body {
   display: flex;
   width: 100%;
   height: 100%;
-  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .story-slide {
