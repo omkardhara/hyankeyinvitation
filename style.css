@@ -130,7 +130,7 @@ html, body {
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at center, #4b0e1b 0%, #1e040a 100%);
-  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, visibility 1.15s ease 0.25s;
+  transition: opacity 0.85s ease 0.8s, visibility 0.85s ease 0.8s;
   overflow: hidden;
 }
 
@@ -199,12 +199,12 @@ html, body {
   perspective: 1600px;
   position: relative;
   z-index: 820;
-  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center center;
 }
 
 .book-stage.zoom-into-invite .book-perspective-wrapper {
-  transform: scale(2.15) translateZ(80px);
+  transform: scale(var(--zoom-target, 1.55));
 }
 
 .royal-book {
@@ -435,64 +435,29 @@ html, body {
   box-shadow: inset 12px 0 24px rgba(0, 0, 0, 0.14);
 }
 
-/* Book Page 3 (Underneath Page 2, sets up the slow zoom into Page 3) */
+/* Book Page 3 (Underneath Page 2 — exact mirror of Main Welcome Arch for slow zoom) */
 .book-third-page {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #fdfaf4 0%, #f7eee1 100%);
+  background:
+    radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
+    linear-gradient(180deg, #fdfaf4 0%, #f7eee1 100%);
   border-radius: 6px 14px 14px 6px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  padding: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid #d4af37;
+  overflow: hidden;
   z-index: 2;
 }
 
-.third-page-arch {
-  width: 100%;
-  height: 100%;
-  border: 1.5px solid var(--color-gold);
-  border-radius: 110px 110px 14px 14px;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px 14px;
-  box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.12);
-}
-
-.third-page-mantra {
-  font-family: var(--font-serif);
-  font-size: 0.7rem;
-  color: var(--color-gold-deep);
-  margin-bottom: 14px;
-}
-
-.third-page-names {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--color-velvet);
-  line-height: 1.15;
-}
-
-.third-amp {
-  font-family: var(--font-cursive);
-  font-style: italic;
-  font-size: 1.35rem;
-  color: var(--color-gold-deep);
-}
-
-.third-page-sub {
-  font-family: var(--font-cursive);
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--color-ink-muted);
-  margin-top: 14px;
+.third-page-scaled-mirror {
+  width: 448px;
+  flex-shrink: 0;
+  transform: scale(0.64);
+  transform-origin: center center;
+  pointer-events: none;
 }
 
 .ganesh-mini-gold {
@@ -569,14 +534,11 @@ html, body {
   min-height: 100vh;
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
   opacity: 0;
-  transform: scale(0.92);
-  transform-origin: center top;
-  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.85s ease 0.7s;
 }
 
 .invitation-scroll-flow.flow-visible {
   opacity: 1;
-  transform: scale(1);
 }
 
 .flow-page {
@@ -651,7 +613,11 @@ html, body {
 }
 
 .ganesh-icon-gold {
-  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  color: var(--color-gold-deep);
+  line-height: 1;
+  margin-bottom: 6px;
 }
 
 .sanskrit-verse {

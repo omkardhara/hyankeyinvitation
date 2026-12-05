@@ -166,11 +166,13 @@ document.addEventListener('DOMContentLoaded', () => {
       royalBook.classList.add('is-turning');
     }, 2500);
 
-    // Then slowly zoom into Page 3 (main invitation)
+    // Once Page 2 turns onto the exact welcome arch page, slowly zoom to match full-screen frame
     setTimeout(() => {
+      const targetScale = Math.min(window.innerWidth, 480) / 310;
+      bookStage.style.setProperty('--zoom-target', targetScale.toFixed(3));
       bookStage.classList.add('zoom-into-invite', 'dismissed');
       mainInviteFlow.classList.add('flow-visible');
-    }, 3350);
+    }, 3450);
   }
 
   if (royalBook) royalBook.addEventListener('click', openRoyalBook);
