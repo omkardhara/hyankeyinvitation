@@ -222,9 +222,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // -------------------------------------------------------------------------
-  // 5. Live Countdown to Wedding Date (Feb 27, 2027, 06:00 PM IST)
+  // 5. Live Countdown to Wedding Date (Feb 27, 2027, 07:00 PM IST)
   // -------------------------------------------------------------------------
-  const weddingTime = new Date('2027-02-27T18:00:00+05:30').getTime();
+  const weddingTime = new Date('2027-02-27T19:00:00+05:30').getTime();
 
   function updateCountdown() {
     const now = new Date().getTime();
